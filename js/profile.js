@@ -13,6 +13,7 @@
     { id: 'boltrush', name: 'Boltrush', icon: 'boltrush-icon.png', col: 'lb_br', by: 'wins', label: 'race wins', extra: d => (d.cars || 0) + ' cars' },
     { id: 'knockout-isles', name: 'Knockout Isles', icon: 'ki-icon.png', col: 'lb_ki', by: 'wins', label: 'wins', extra: d => (d.kos || 0) + ' KOs' },
     { id: 'four-square', name: 'Four Square Smash', icon: 'fs-icon.png', col: 'lb_fs', by: 'wins', label: 'wins', extra: d => (d.king || 0) + ' rallies as King' },
+    { id: 'send-it', name: 'Send It', icon: 'si-icon.png', col: 'lb_si', by: 'best', label: 'best run', extra: d => d.bigName ? 'biggest: ' + d.bigName : (d.wins || 0) + ' wins' },
   ];
 
   const $ = id => document.getElementById(id);
@@ -29,7 +30,7 @@
     $('profCard').innerHTML = `
       <div class="prof-out">
         <h3>Sign in to see your Ninebolt profile</h3>
-        <p>Use the account from any Ninebolt game (Ashfall, Boltrush, Knockout Isles or Four Square Smash).</p>
+        <p>Use the account from any Ninebolt game (Ashfall, Boltrush, Knockout Isles, Four Square Smash or Send It).</p>
         <form id="profForm" class="prof-form">
           <input id="profEmail" type="email" placeholder="Email" autocomplete="email" required>
           <input id="profPass" type="password" placeholder="Password" autocomplete="current-password" required>
@@ -52,15 +53,16 @@
     try { const d = await db.collection('saves').doc(user.uid).get(); save = d.exists ? d.data() : {}; } catch (e) { /* no save yet */ }
     try { const d = await db.collection('leaderboard').doc(user.uid).get(); ash = d.exists ? d.data() : {}; } catch (e) { /* not on the board yet */ }
     const ashSave = decodeAshfall(save.code) || {}, career = ashSave.career || {};
-    const br = save.br || {}, ki = save.ki || {}, fs = save.fs || {};
+    const br = save.br || {}, ki = save.ki || {}, fs = save.fs || {}, si = save.si || {};
     const name = ash.name || ashSave.name || 'Player';
-    const achievements = ['br', 'ki', 'fs'].reduce((n, k) => n + Object.keys((save[k] || {}).ach || {}).length, 0);
-    const totalWins = (+ash.wins || +career.wins || 0) + (+br.wins || 0) + (+ki.wins || 0) + (+fs.wins || 0);
+    const achievements = ['br', 'ki', 'fs', 'si'].reduce((n, k) => n + Object.keys((save[k] || {}).ach || {}).length, 0);
+    const totalWins = (+ash.wins || +career.wins || 0) + (+br.wins || 0) + (+ki.wins || 0) + (+fs.wins || 0) + (+si.wins || 0);
     const tiles = [
       { icon: 'ashfall-icon.png', game: 'Ashfall', a: num(ash.kills || career.kills), al: 'eliminations', b: num(ash.wins || career.wins), bl: 'wins' },
       { icon: 'boltrush-icon.png', game: 'Boltrush', a: num(br.wins), al: 'race wins', b: num((br.cars || []).length), bl: 'cars owned' },
       { icon: 'ki-icon.png', game: 'Knockout Isles', a: num(ki.wins), al: 'wins', b: num(ki.kos), bl: 'knockouts' },
       { icon: 'fs-icon.png', game: 'Four Square Smash', a: num(fs.wins), al: 'wins', b: num(fs.games), bl: 'matches' },
+      { icon: 'si-icon.png', game: 'Send It', a: num(si.best), al: 'best run', b: num(si.wins), bl: 'wins' },
     ];
     $('profCard').innerHTML = `
       <div class="prof-head">
