@@ -72,6 +72,22 @@
       chips: ['🏐 First person', '👑 Climb to King', '💥 Smash shots', '👥 8 players online', '🤖 Bots', '🏫 3 playgrounds',
         '🎓 Tutorial', '☁️ Accounts', '📱 Phone, iPad & PC'],
     },
+    {
+      id: 'send-it',
+      name: 'SEND IT',
+      short: 'Send It',
+      path: 'Send-It-/',
+      profile: 'Send-It-/SendIt.mobileconfig',
+      icon: 'si-icon.png',
+      tag: 'BRAND NEW · FREE',
+      accent: { bg: '#ffd23f', fg: '#1d1606' },
+      art: { shot: 'si-shot.jpg', title: ['SEND', 'IT'], italic: true, titleAccent: '#ffd23f' },
+      blurb: 'Freestyle skiing. Huck corks, flips and grabs off huge kickers, slide rails and boxes, and string tricks together ' +
+        'for big line multipliers. Ride a Slopestyle Jam with bot riders, go huge in Big Air, play a Game of SEND (match the trick or take a letter) ' +
+        'or drop into a live jam with up to 8 friends.',
+      chips: ['🌀 Corks, flips + grabs', '🏔️ Slopestyle + Big Air', '✋ Game of SEND', '🌐 Online jams', '🤖 Bot riders', '🎬 Trick replays',
+        '🎓 Tutorial', '☁️ Accounts', '📱 Phone, iPad & PC'],
+    },
   ];
 
   const STATS = [
