@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninebolt database rules</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#11131a;color:#f3f0e8;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}ol{padding-left:22px}li{margin:6px 0}button{width:100%;padding:18px;border:0;border-radius:14px;background:#ffd23f;color:#14120a;font:800 20px system-ui;margin:14px 0}
+textarea{width:100%;box-sizing:border-box;height:52vh;background:#0b0c11;color:#cfe;border:1px solid #333a48;border-radius:12px;padding:12px;font:12px/1.45 ui-monospace,Menlo,monospace}
+.ok{color:#6aff7a;font-weight:700;text-align:center;min-height:1.5em}a{color:#ffd23f}</style></head><body><main>
+<h1>🔒 Ninebolt database rules</h1>
+<p>These make every game's leaderboard work and block cheaters.</p>
+<button id="copy" type="button">📋 Copy rules</button><div class="ok" id="msg"></div>
+<ol><li>Tap <b>Copy rules</b> above.</li><li>Open <a href="https://console.firebase.google.com/project/dustline-8da4d/firestore/rules" target="_blank" rel="noopener">Firebase → Firestore → Rules</a> and sign in with the Google account that made the games.</li>
+<li>Tap inside the rules box, select everything and delete it.</li><li>Paste, then press <b>Publish</b>.</li></ol>
+<textarea id="rules" readonly spellcheck="false">rules_version = &#x27;2&#x27;;
+// Ninebolt Studios database rules (every game shares one Firebase project).
+// Paste this whole file into Firebase console &gt; Firestore Database &gt; Rules, then press Publish.
+//
+// What it does:
+//  - saves/{uid}: only you can read or write your own save (all games keep progress here)
+//  - presence/{uid}: anyone signed in can see who&#x27;s online (friends), only you can write yours
+//  - leaderboards: anyone can read them, only you can write your own row, and anti-cheat checks
+//    block fake rows: names must be short text, numbers must be sane, and a stat can only grow by
+//    a believable amount in one save (so nobody can post a million wins).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() &amp;&amp; request.auth.uid == uid; }
+    function d() { return request.resource.data; }
+    function isNum(v) { return v is int || v is float; }
+    // field is missing, or a number between 0 and max
+    function numOk(k, max) { return !(k in d()) || (isNum(d()[k]) &amp;&amp; d()[k] &gt;= 0 &amp;&amp; d()[k] &lt;= max); }
+    // field is missing, or text no longer than max
+    function strOk(k, max) { return !(k in d()) || (d()[k] is string &amp;&amp; d()[k].size() &lt;= max); }
+    // a stat may go down (progress reset) but can only go up by `step` in one save
+    function grows(k, step) {
+      return !(k in d()) || resource == null || !(k in resource.data) || !isNum(resource.data[k])
+        || d()[k] - resource.data[k] &lt;= step;
+    }
+    // timestamps can&#x27;t be from the future
+    function atOk() { return !(&#x27;at&#x27; in d()) || (isNum(d().at) &amp;&amp; d().at &lt;= request.time.toMillis() + 600000); }
+    function rowOk(keys) { return d().keys().hasOnly(keys) &amp;&amp; strOk(&#x27;name&#x27;, 24) &amp;&amp; atOk(); }
+
+    // ---------- your saves (Ashfall, Boltrush, Knockout Isles, Four Square Smash, Send It, Blackjack: Arsenal) ----------
+    match /saves/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ---------- online friends (Ashfall) ----------
+    match /presence/{uid} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) &amp;&amp; d().keys().hasOnly([&#x27;name&#x27;, &#x27;code&#x27;, &#x27;at&#x27;, &#x27;party&#x27;, &#x27;playing&#x27;, &#x27;room&#x27;])
+        &amp;&amp; strOk(&#x27;name&#x27;, 24) &amp;&amp; strOk(&#x27;code&#x27;, 12) &amp;&amp; strOk(&#x27;party&#x27;, 40) &amp;&amp; strOk(&#x27;playing&#x27;, 40) &amp;&amp; strOk(&#x27;room&#x27;, 60) &amp;&amp; atOk();
+    }
+
+    // ---------- Ashfall: all-time board ----------
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;clan&#x27;, &#x27;name&#x27;, &#x27;kills&#x27;, &#x27;wins&#x27;, &#x27;rp&#x27;, &#x27;zwave&#x27;, &#x27;hwave&#x27;, &#x27;at&#x27;])
+        &amp;&amp; strOk(&#x27;clan&#x27;, 8)
+        &amp;&amp; numOk(&#x27;kills&#x27;, 50000000) &amp;&amp; grows(&#x27;kills&#x27;, 6000)
+        &amp;&amp; numOk(&#x27;wins&#x27;, 5000000) &amp;&amp; grows(&#x27;wins&#x27;, 300)
+        &amp;&amp; numOk(&#x27;rp&#x27;, 10000000) &amp;&amp; grows(&#x27;rp&#x27;, 20000)
+        &amp;&amp; numOk(&#x27;zwave&#x27;, 5000) &amp;&amp; numOk(&#x27;hwave&#x27;, 5000);
+    }
+
+    // ---------- Ashfall: weekly boards (lbw_&lt;week number&gt;) ----------
+    match /{col}/{uid} {
+      allow read: if col.matches(&#x27;lbw_[0-9]+&#x27;);
+      allow write: if col.matches(&#x27;lbw_[0-9]+&#x27;) &amp;&amp; isOwner(uid) &amp;&amp; rowOk([&#x27;clan&#x27;, &#x27;name&#x27;, &#x27;kills&#x27;, &#x27;wins&#x27;, &#x27;xp&#x27;, &#x27;at&#x27;])
+        &amp;&amp; strOk(&#x27;clan&#x27;, 8)
+        &amp;&amp; numOk(&#x27;kills&#x27;, 1000000) &amp;&amp; grows(&#x27;kills&#x27;, 6000)
+        &amp;&amp; numOk(&#x27;wins&#x27;, 100000) &amp;&amp; grows(&#x27;wins&#x27;, 300)
+        &amp;&amp; numOk(&#x27;xp&#x27;, 50000000) &amp;&amp; grows(&#x27;xp&#x27;, 500000);
+    }
+
+    // ---------- Boltrush ----------
+    match /lb_br/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;cars&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;cars&#x27;, 50);
+    }
+
+    // ---------- Knockout Isles ----------
+    match /lb_ki/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;kos&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;kos&#x27;, 20000000) &amp;&amp; grows(&#x27;kos&#x27;, 5000);
+    }
+
+    // ---------- Four Square Smash ----------
+    match /lb_fs/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;games&#x27;, &#x27;king&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;games&#x27;, 2000000) &amp;&amp; grows(&#x27;games&#x27;, 300)
+        &amp;&amp; numOk(&#x27;king&#x27;, 50000000) &amp;&amp; grows(&#x27;king&#x27;, 20000);
+    }
+
+    // ---------- Send It ----------
+    match /lb_si/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;best&#x27;, &#x27;wins&#x27;, &#x27;big&#x27;, &#x27;bigName&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;best&#x27;, 2000000) &amp;&amp; numOk(&#x27;big&#x27;, 600000) &amp;&amp; strOk(&#x27;bigName&#x27;, 60)
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200);
+    }
+  }
+}
+</textarea>
+</main><script>
+const t=document.getElementById('rules'),m=document.getElementById('msg');
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);m.textContent='✓ Copied! Now paste it in Firebase.';}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{document.execCommand('copy');m.textContent='✓ Copied! Now paste it in Firebase.';}catch(x){m.textContent='Select all the text in the box and copy it.';}}};
+</script></body></html>
