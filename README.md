@@ -25,3 +25,7 @@ The studio website, hosted free on GitHub Pages (Settings → Pages → main / r
 - `css/site.css`: all the styling
 - `index.html`: the page layout
 - `tools/release.py`: Python release helper (checks the JavaScript and bumps version stamps)
+
+## 🔒 Database rules (leaderboards + anti-cheat)
+`firestore.rules` holds the rules for the shared Ninebolt Firebase database. They let every game's leaderboard work (Ashfall, Boltrush, Knockout Isles, Four Square Smash, Send It), keep everyone's saves private, and block fake leaderboard rows (impossible numbers, huge jumps in one save, other people's rows, junk fields).
+To apply them: Firebase console → **Firestore Database** → **Rules** → paste the whole file → **Publish**.

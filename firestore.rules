@@ -1,0 +1,94 @@
+rules_version = '2';
+// Ninebolt Studios database rules (every game shares one Firebase project).
+// Paste this whole file into Firebase console > Firestore Database > Rules, then press Publish.
+//
+// What it does:
+//  - saves/{uid}: only you can read or write your own save (all games keep progress here)
+//  - presence/{uid}: anyone signed in can see who's online (friends), only you can write yours
+//  - leaderboards: anyone can read them, only you can write your own row, and anti-cheat checks
+//    block fake rows: names must be short text, numbers must be sane, and a stat can only grow by
+//    a believable amount in one save (so nobody can post a million wins).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function d() { return request.resource.data; }
+    function isNum(v) { return v is int || v is float; }
+    // field is missing, or a number between 0 and max
+    function numOk(k, max) { return !(k in d()) || (isNum(d()[k]) && d()[k] >= 0 && d()[k] <= max); }
+    // field is missing, or text no longer than max
+    function strOk(k, max) { return !(k in d()) || (d()[k] is string && d()[k].size() <= max); }
+    // a stat may go down (progress reset) but can only go up by `step` in one save
+    function grows(k, step) {
+      return !(k in d()) || resource == null || !(k in resource.data) || !isNum(resource.data[k])
+        || d()[k] - resource.data[k] <= step;
+    }
+    // timestamps can't be from the future
+    function atOk() { return !('at' in d()) || (isNum(d().at) && d().at <= request.time.toMillis() + 600000); }
+    function rowOk(keys) { return d().keys().hasOnly(keys) && strOk('name', 24) && atOk(); }
+
+    // ---------- your saves (Ashfall, Boltrush, Knockout Isles, Four Square Smash, Send It, Blackjack: Arsenal) ----------
+    match /saves/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // ---------- online friends (Ashfall) ----------
+    match /presence/{uid} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && d().keys().hasOnly(['name', 'code', 'at', 'party', 'playing', 'room'])
+        && strOk('name', 24) && strOk('code', 12) && strOk('party', 40) && strOk('playing', 40) && strOk('room', 60) && atOk();
+    }
+
+    // ---------- Ashfall: all-time board ----------
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) && rowOk(['clan', 'name', 'kills', 'wins', 'rp', 'zwave', 'hwave', 'at'])
+        && strOk('clan', 8)
+        && numOk('kills', 50000000) && grows('kills', 6000)
+        && numOk('wins', 5000000) && grows('wins', 300)
+        && numOk('rp', 10000000) && grows('rp', 20000)
+        && numOk('zwave', 5000) && numOk('hwave', 5000);
+    }
+
+    // ---------- Ashfall: weekly boards (lbw_<week number>) ----------
+    match /{col}/{uid} {
+      allow read: if col.matches('lbw_[0-9]+');
+      allow write: if col.matches('lbw_[0-9]+') && isOwner(uid) && rowOk(['clan', 'name', 'kills', 'wins', 'xp', 'at'])
+        && strOk('clan', 8)
+        && numOk('kills', 1000000) && grows('kills', 6000)
+        && numOk('wins', 100000) && grows('wins', 300)
+        && numOk('xp', 50000000) && grows('xp', 500000);
+    }
+
+    // ---------- Boltrush ----------
+    match /lb_br/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'cars', 'at'])
+        && numOk('wins', 1000000) && grows('wins', 200) && numOk('cars', 50);
+    }
+
+    // ---------- Knockout Isles ----------
+    match /lb_ki/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'kos', 'at'])
+        && numOk('wins', 1000000) && grows('wins', 200) && numOk('kos', 20000000) && grows('kos', 5000);
+    }
+
+    // ---------- Four Square Smash ----------
+    match /lb_fs/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'games', 'king', 'at'])
+        && numOk('wins', 1000000) && grows('wins', 200) && numOk('games', 2000000) && grows('games', 300)
+        && numOk('king', 50000000) && grows('king', 20000);
+    }
+
+    // ---------- Send It ----------
+    match /lb_si/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid) && rowOk(['name', 'best', 'wins', 'big', 'bigName', 'at'])
+        && numOk('best', 2000000) && numOk('big', 600000) && strOk('bigName', 60)
+        && numOk('wins', 1000000) && grows('wins', 200);
+    }
+  }
+}
