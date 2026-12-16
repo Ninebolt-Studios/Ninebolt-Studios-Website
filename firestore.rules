@@ -83,6 +83,20 @@ service cloud.firestore {
         && numOk('king', 50000000) && grows('king', 20000);
     }
 
+    // ---------- 💡 suggestions (website): anyone reads, signed-in players post and vote once per idea ----------
+    match /ideas/{id} {
+      allow read: if true;
+      allow create: if signedIn() && d().keys().hasOnly(['text', 'game', 'name', 'uid', 'at', 'votes', 'voters'])
+        && d().uid == request.auth.uid && d().text is string && d().text.size() >= 3 && d().text.size() <= 280
+        && d().game in ['Any game', 'Ashfall', 'Boltrush', 'Knockout Isles', 'Four Square Smash', 'Send It', 'Blackjack: Arsenal', 'Website']
+        && strOk('name', 24) && atOk() && d().votes == 1 && d().voters == [request.auth.uid];
+      // voting: only adds yourself to the voters and the count goes up by exactly one; nothing else changes
+      allow update: if signedIn() && d().diff(resource.data).affectedKeys().hasOnly(['votes', 'voters'])
+        && !(request.auth.uid in resource.data.voters) && d().voters.size() == resource.data.voters.size() + 1
+        && request.auth.uid in d().voters && d().votes == resource.data.votes + 1 && d().voters.size() <= 5000;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
     // ---------- Send It ----------
     match /lb_si/{uid} {
       allow read: if true;

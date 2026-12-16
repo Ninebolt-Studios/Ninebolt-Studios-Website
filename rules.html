@@ -94,6 +94,20 @@ service cloud.firestore {
         &amp;&amp; numOk(&#x27;king&#x27;, 50000000) &amp;&amp; grows(&#x27;king&#x27;, 20000);
     }
 
+    // ---------- 💡 suggestions (website): anyone reads, signed-in players post and vote once per idea ----------
+    match /ideas/{id} {
+      allow read: if true;
+      allow create: if signedIn() &amp;&amp; d().keys().hasOnly([&#x27;text&#x27;, &#x27;game&#x27;, &#x27;name&#x27;, &#x27;uid&#x27;, &#x27;at&#x27;, &#x27;votes&#x27;, &#x27;voters&#x27;])
+        &amp;&amp; d().uid == request.auth.uid &amp;&amp; d().text is string &amp;&amp; d().text.size() &gt;= 3 &amp;&amp; d().text.size() &lt;= 280
+        &amp;&amp; d().game in [&#x27;Any game&#x27;, &#x27;Ashfall&#x27;, &#x27;Boltrush&#x27;, &#x27;Knockout Isles&#x27;, &#x27;Four Square Smash&#x27;, &#x27;Send It&#x27;, &#x27;Blackjack: Arsenal&#x27;, &#x27;Website&#x27;]
+        &amp;&amp; strOk(&#x27;name&#x27;, 24) &amp;&amp; atOk() &amp;&amp; d().votes == 1 &amp;&amp; d().voters == [request.auth.uid];
+      // voting: only adds yourself to the voters and the count goes up by exactly one; nothing else changes
+      allow update: if signedIn() &amp;&amp; d().diff(resource.data).affectedKeys().hasOnly([&#x27;votes&#x27;, &#x27;voters&#x27;])
+        &amp;&amp; !(request.auth.uid in resource.data.voters) &amp;&amp; d().voters.size() == resource.data.voters.size() + 1
+        &amp;&amp; request.auth.uid in d().voters &amp;&amp; d().votes == resource.data.votes + 1 &amp;&amp; d().voters.size() &lt;= 5000;
+      allow delete: if signedIn() &amp;&amp; resource.data.uid == request.auth.uid;
+    }
+
     // ---------- Send It ----------
     match /lb_si/{uid} {
       allow read: if true;
