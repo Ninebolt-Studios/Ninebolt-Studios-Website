@@ -3,7 +3,7 @@
    "Support" button opens this page's Donate tab, so this is the only place the link lives. */
 (function () {
   'use strict';
-  const DONATE_URL = '';
+  const DONATE_URL = 'https://ko-fi.com/nineboltstudios';
 
   const box = document.getElementById('donateBox');
   if (!box) return;
