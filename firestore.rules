@@ -64,15 +64,16 @@ service cloud.firestore {
     // ---------- Boltrush ----------
     match /lb_br/{uid} {
       allow read: if true;
-      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'cars', 'at'])
-        && numOk('wins', 1000000) && grows('wins', 200) && numOk('cars', 50);
+      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'cars', 'tracks', 'at'])
+        && numOk('wins', 1000000) && grows('wins', 200) && numOk('cars', 50) && numOk('tracks', 50);
     }
 
     // ---------- Knockout Isles ----------
     match /lb_ki/{uid} {
       allow read: if true;
-      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'kos', 'at'])
-        && numOk('wins', 1000000) && grows('wins', 200) && numOk('kos', 20000000) && grows('kos', 5000);
+      allow write: if isOwner(uid) && rowOk(['name', 'wins', 'kos', 'games', 'at'])
+        && numOk('wins', 1000000) && grows('wins', 200) && numOk('kos', 20000000) && grows('kos', 5000)
+        && numOk('games', 2000000) && grows('games', 300);
     }
 
     // ---------- Four Square Smash ----------

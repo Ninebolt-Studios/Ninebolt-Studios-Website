@@ -75,15 +75,16 @@ service cloud.firestore {
     // ---------- Boltrush ----------
     match /lb_br/{uid} {
       allow read: if true;
-      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;cars&#x27;, &#x27;at&#x27;])
-        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;cars&#x27;, 50);
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;cars&#x27;, &#x27;tracks&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;cars&#x27;, 50) &amp;&amp; numOk(&#x27;tracks&#x27;, 50);
     }
 
     // ---------- Knockout Isles ----------
     match /lb_ki/{uid} {
       allow read: if true;
-      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;kos&#x27;, &#x27;at&#x27;])
-        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;kos&#x27;, 20000000) &amp;&amp; grows(&#x27;kos&#x27;, 5000);
+      allow write: if isOwner(uid) &amp;&amp; rowOk([&#x27;name&#x27;, &#x27;wins&#x27;, &#x27;kos&#x27;, &#x27;games&#x27;, &#x27;at&#x27;])
+        &amp;&amp; numOk(&#x27;wins&#x27;, 1000000) &amp;&amp; grows(&#x27;wins&#x27;, 200) &amp;&amp; numOk(&#x27;kos&#x27;, 20000000) &amp;&amp; grows(&#x27;kos&#x27;, 5000)
+        &amp;&amp; numOk(&#x27;games&#x27;, 2000000) &amp;&amp; grows(&#x27;games&#x27;, 300);
     }
 
     // ---------- Four Square Smash ----------
