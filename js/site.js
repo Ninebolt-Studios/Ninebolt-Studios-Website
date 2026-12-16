@@ -98,7 +98,7 @@
       tag: 'NEW PORT · FREE',
       accent: { bg: '#ff8a2a', fg: '#1d1206' },
       art: { shot: 'bja-shot.jpg', title: ['BLACKJACK', 'ARSENAL'], stacked: true, titleAccent: '#ff8a2a' },
-      blurb: '<b>Made by Hunter Meilies · Ported by Ninebolt Studios.</b> Arcade blackjack where you wager collectible toy weapons instead of chips. ' +
+      blurb: '<b>Made by Hunter Melies · Ported by Ninebolt Studios.</b> Arcade blackjack where you wager collectible toy weapons instead of chips. ' +
         'Beat the dealer, win their hardware, climb from Common to Mythic, take on missions and bot battles, or sit at an online table with friends.',
       chips: ['🃏 Blackjack', '🔫 Wager weapons', '🎯 Missions', '🤖 Bot battles', '🌐 Online tables', '☁️ Accounts', '📱 Phone, iPad & PC'],
     },
