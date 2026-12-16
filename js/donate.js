@@ -3,7 +3,9 @@
    "Support" button opens this page's Donate tab, so this is the only place the link lives. */
 (function () {
   'use strict';
-  const DONATE_URL = 'https://ko-fi.com/nineboltstudios';
+  const KOFI = 'https://ko-fi.com/nineboltstudios';
+  const PAYMENTS_READY = false; // set to true once Ko-fi can accept payments (Stripe connected)
+  const DONATE_URL = PAYMENTS_READY ? KOFI : '';
 
   const box = document.getElementById('donateBox');
   if (!box) return;
