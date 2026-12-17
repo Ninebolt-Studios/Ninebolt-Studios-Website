@@ -19,6 +19,7 @@ One ☁️ account works in every Ninebolt game, and the site shows your profile
 ## 📰 Site updates
 | Date | What changed |
 |---|---|
+| Dec 17, 2026 | 🏅 **Profile badges & achievements:** sign in and your profile now shows 8 Ninebolt badges earned across every game (Explorer, Winner, Legend, Collector, Completionist, Dedicated, Christmas 2026, New Year 2027), every in-game achievement from Boltrush, Knockout Isles, Four Square Smash and Send It with progress bars, and your playtime per game. Also fixed the footer links running off the screen on phones |
 | Dec 17, 2026 | 🎄 Christmas event banner (shows Dec 14 – Jan 2), a 👥 "one friend code for every game" note, and refreshed game cards: Boltrush online races + Jungle Ruins, Knockout Isles Moon Base, Four Square Beach Boardwalk, Send It Aurora Peak, quick chat |
 
 ## 🛠️ About this repo
