@@ -171,3 +171,10 @@ nav .links a.nav-donate { color: var(--bolt); }
 .idea-vote { display: grid; justify-items: center; gap: 2px; padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: inherit; font: 700 13px Inter, sans-serif; cursor: pointer; }
 .idea-vote b { font-size: 17px; } .idea-vote.on { border-color: var(--bolt); color: var(--bolt); cursor: default; }
 .idea-body p { margin: 0 0 4px; overflow-wrap: anywhere; } .idea-body small { color: var(--dim); } .idea-game { color: var(--bolt); font-weight: 700; } .idea-del { color: var(--dim); }
+
+  /* 🎄 seasonal banner + friends note */
+  .hide { display: none !important; }
+  .xmas-banner { display: flex; flex-direction: column; gap: 4px; margin: -16px 0 18px; padding: 16px 20px; border-radius: var(--radius); background: linear-gradient(135deg, rgba(208,42,42,.22), rgba(42,138,58,.22)); border: 1px solid rgba(255,255,255,.12); }
+  .xmas-banner span, .friends-note { color: var(--dim); font-size: 15px; }
+  .friends-note { margin: 0 0 32px; padding: 12px 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .friends-note b { color: var(--ink); }

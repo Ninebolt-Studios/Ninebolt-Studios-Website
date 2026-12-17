@@ -33,12 +33,12 @@
       tag: 'NEW · FREE',
       accent: { bg: 'var(--bolt)', fg: '#15130a' },
       art: { shot: 'boltrush-shot.jpg', title: ['BOLT', 'RUSH'], italic: true },
-      blurb: 'An arcade racer built for quick sessions. Race 7 rivals through a neon city, a desert canyon and a ' +
-        'snowy mountain pass. Drift for combo points and nitro, grab ⚡ item boxes to shock rivals, launch off ramps, ' +
+      blurb: 'An arcade racer built for quick sessions. Race 7 rivals, or <b>up to 8 friends online</b>, through a neon city, a desert canyon, ' +
+        'sunset docks, a snowy mountain pass and the new 🌴 Jungle Ruins. Drift for combo points and nitro, grab ⚡ item boxes to shock rivals, launch off ramps, ' +
         'smash cones and win coins to unlock faster cars. Rivals adapt to how you drive, so every race is close. ' +
         'New? The built-in tutorial teaches you everything in two minutes.',
-      chips: ['🏁 Race 7 rivals', '⚡ Items + ramps', '💨 Drift combos', '🎓 Tutorial', '☁️ Accounts',
-        '⏱️ Time trials', '🚗 4 cars, 8 paints', '🎮 Controller support', '📱 Phone, iPad & PC'],
+      chips: ['🌐 Online races (8 players)', '🏁 Race 7 rivals', '🛣️ 5 tracks', '⚡ Items + ramps', '💨 Drift combos', '✨ Underglow', '💬 Quick chat', '🎓 Tutorial', '☁️ Accounts',
+        '⏱️ Time trials', '🎮 Controller support', '📱 Phone, iPad & PC'],
     },
     {
       id: 'knockout-isles',
@@ -52,8 +52,8 @@
       art: { shot: 'ki-shot.jpg', title: ['KNOCKOUT', 'ISLES'], stacked: true, titleAccent: '#ffc93c' },
       blurb: 'A party brawler for up to <b>20 players</b>. Punch, dash and charge up smashes to knock everyone off ' +
         'floating islands that crumble as the round goes on. The higher someone\'s damage %, the further they fly. ' +
-        'Host a room and share the code with friends, or jump into Quick Play against bots.',
-      chips: ['👥 Up to 20 players', '🌐 Online rooms', '🤖 Bots', '🏝️ 3 islands', '💣 Crates', '🎩 Hats',
+        'Host a room and share the code with friends, or jump into Quick Play against bots. New: 🌙 Moon Base, with low gravity, so jumps go twice as high.',
+      chips: ['👥 Up to 20 players', '🌐 Online rooms', '🤖 Bots', '🏝️ 5 islands', '🌙 Low-gravity Moon Base', '💬 Quick chat', '💣 Crates', '🎩 Hats',
         '🎓 Tutorial', '☁️ Accounts', '🎮 Controller support', '📱 Phone, iPad & PC'],
     },
     {
@@ -68,8 +68,8 @@
       art: { shot: 'fs-shot.jpg', title: ['FOUR SQUARE', 'SMASH'], stacked: true, titleAccent: '#ffc93c' },
       blurb: 'First-person four square, just like recess. Stand in your square, wait for the bounce, and smack the ball into ' +
         'someone else\'s square. Aim with your eyes, unleash a 💥 smash, and climb all the way to 👑 King. Play bots or ' +
-        'up to 8 friends online (4 on the court, the rest wait in line).',
-      chips: ['🏐 First person', '👑 Climb to King', '💥 Smash shots', '👥 8 players online', '🤖 Bots', '🏫 3 playgrounds',
+        'up to 8 friends online (4 on the court, the rest wait in line). New: the 🏖️ Beach Boardwalk court.',
+      chips: ['🏐 First person', '👑 Climb to King', '💥 Smash shots', '👥 8 players online', '🤖 Bots', '🏫 4 courts', '🏖️ Beach Boardwalk', '💬 Quick chat',
         '🎓 Tutorial', '☁️ Accounts', '📱 Phone, iPad & PC'],
     },
     {
@@ -84,8 +84,8 @@
       art: { shot: 'si-shot.jpg', title: ['SEND', 'IT'], italic: true, titleAccent: '#ffd23f' },
       blurb: 'Freestyle skiing. Huck corks, flips and grabs off huge kickers, slide rails and boxes, and string tricks together ' +
         'for big line multipliers. Ride a Slopestyle Jam with bot riders, go huge in Big Air, play a Game of SEND (match the trick or take a letter) ' +
-        'or drop into a live jam with up to 8 friends.',
-      chips: ['🌀 Corks, flips + grabs', '🏔️ Slopestyle + Big Air', '✋ Game of SEND', '🌐 Online jams', '🤖 Bot riders', '🎬 Trick replays',
+        'or drop into a live jam with up to 8 friends. New: 🌌 Aurora Peak, a night run under the northern lights.',
+      chips: ['🌀 Corks, flips + grabs', '🏔️ Slopestyle + Big Air', '✋ Game of SEND', '🌐 Online jams', '🌌 Aurora Peak', '💬 Quick chat', '🤖 Bot riders', '🎬 Trick replays',
         '🎓 Tutorial', '☁️ Accounts', '📱 Phone, iPad & PC'],
     },
     {

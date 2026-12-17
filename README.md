@@ -12,9 +12,14 @@
 | <img src="si-icon.png" width="48"> | **Send It**: freestyle skiing. Corks, flips, grabs and rails, Slopestyle Jam, Big Air, Game of SEND and online jams. https://ninebolt-studios.github.io/Send-It-/ |
 | <img src="fs-icon.png" width="48"> | **Four Square Smash**: first-person four square. Bounce, aim with your eyes, smash, climb to King. Bots or 8 friends online | [▶ Play](https://ninebolt-studios.github.io/4-square-smash/) | [Repo](https://github.com/Ninebolt-Studios/4-square-smash) |
 | <img src="ki-icon.png" width="48"> | **Knockout Isles**: 20-player party brawler. Punch and dash rivals off crumbling floating islands, online rooms + bots | [▶ Play](https://ninebolt-studios.github.io/Knockout-Isles/) | [Repo](https://github.com/Ninebolt-Studios/Knockout-Isles) |
-| <img src="boltrush-icon.png" width="48"> | **Boltrush**: arcade racer. 7 adaptive rivals, drift combos, ⚡ items, ramps, tutorial | [▶ Play](https://ninebolt-studios.github.io/Boltrush/) | [Repo](https://github.com/Ninebolt-Studios/Boltrush) |
+| <img src="boltrush-icon.png" width="48"> | **Boltrush**: arcade racer. Online races for up to 8 players, 7 adaptive rivals, drift combos, ⚡ items, ramps, tutorial | [▶ Play](https://ninebolt-studios.github.io/Boltrush/) | [Repo](https://github.com/Ninebolt-Studios/Boltrush) |
 
 One ☁️ account works in every Ninebolt game, and the site shows your profile + leaderboards.
+
+## 📰 Site updates
+| Date | What changed |
+|---|---|
+| Dec 17, 2026 | 🎄 Christmas event banner (shows Dec 14 – Jan 2), a 👥 "one friend code for every game" note, and refreshed game cards: Boltrush online races + Jungle Ruins, Knockout Isles Moon Base, Four Square Beach Boardwalk, Send It Aurora Peak, quick chat |
 
 ## 🛠️ About this repo
 The studio website, hosted free on GitHub Pages (Settings → Pages → main / root).
